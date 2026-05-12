@@ -1,0 +1,414 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: #1a1a1a;
+  margin: 0;
+  padding: 0;
+  color: #e0e0e0;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #0d0d0d;
+  color: #e0e0e0;
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 2px solid #333;
+}
+
+header h1 {
+  font-size: 1.6em;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+header p {
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+.profiler {
+  flex: 1;
+  padding: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.controls {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.probe-btn {
+  padding: 12px 30px;
+  font-size: 1em;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  color: #e0e0e0;
+}
+
+.probe-btn:hover:not(:disabled) {
+  background: #333;
+  border-color: #555;
+}
+
+.probe-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.info {
+  color: #999;
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+.timings {
+  background: #242424;
+  padding: 20px;
+  border-radius: 4px;
+  margin-bottom: 30px;
+  border: 1px solid #333;
+}
+
+.timings h3 {
+  margin-top: 0;
+  color: #e0e0e0;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+  font-weight: 600;
+}
+
+.timing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.timing-item {
+  background: #1a1a1a;
+  padding: 12px;
+  border-radius: 4px;
+  text-align: center;
+  border: 1px solid #333;
+}
+
+.timing-item span {
+  display: block;
+  color: #999;
+  font-size: 0.8em;
+  margin-bottom: 8px;
+}
+
+.timing-item strong {
+  display: block;
+  font-size: 1.1em;
+  color: #e0e0e0;
+}
+
+.profile {
+  background: #242424;
+  padding: 25px;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+.profile h2 {
+  margin-top: 0;
+  color: #e0e0e0;
+  border-bottom: 1px solid #333;
+  padding-bottom: 15px;
+  font-weight: 600;
+}
+
+.profile-items {
+  margin-bottom: 20px;
+}
+
+.profile-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  border-left: 3px solid #444;
+  transition: all 0.2s;
+}
+
+.profile-item.positive {
+  background: #1a3a2a;
+  border-left-color: #4a9d6f;
+  color: #4a9d6f;
+}
+
+.profile-item.negative {
+  background: #3a1a1a;
+  border-left-color: #9d4a4a;
+  color: #9d4a4a;
+}
+
+.profile-item span {
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+.profile-item strong {
+  font-size: 1em;
+}
+
+.interests {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+.interests h4,
+.recency h4,
+.summary h4 {
+  color: #e0e0e0;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.recency {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+.summary {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+.activity-level {
+  background: #333;
+  color: #e0e0e0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1em;
+  margin-bottom: 8px;
+  border: 1px solid #444;
+}
+
+.activity-score {
+  text-align: center;
+  color: #999;
+  font-size: 0.9em;
+  margin: 8px 0 0 0;
+}
+
+.explanation {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 4px;
+  margin-top: 20px;
+  border-left: 3px solid #444;
+}
+
+.explanation h3 {
+  margin-top: 0;
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.explanation ul {
+  margin: 0;
+  padding-left: 25px;
+}
+
+.explanation li {
+  margin-bottom: 8px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.explanation strong {
+  color: #999;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.3em;
+  }
+
+  .profiler {
+    padding: 15px;
+  }
+
+  .timing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .probe-btn,
+  .login-check-btn {
+    padding: 10px 25px;
+    font-size: 0.95em;
+  }
+}
+
+/* XS-Leak Detection Styles */
+.controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-direction: column;
+}
+
+.login-check-btn {
+  padding: 12px 30px;
+  font-size: 1em;
+  background: #1a3a2a;
+  border: 1px solid #4a9d6f;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  color: #4a9d6f;
+}
+
+.login-check-btn:hover:not(:disabled) {
+  background: #2a4a3a;
+  border-color: #5aad7f;
+}
+
+.login-check-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login-status {
+  background: #242424;
+  padding: 25px;
+  border-radius: 4px;
+  margin-bottom: 30px;
+  border: 1px solid #333;
+}
+
+.login-status h3 {
+  margin-top: 0;
+  color: #e0e0e0;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+  font-weight: 600;
+}
+
+.status-result {
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status-badge.logged-in {
+  background: #1a3a2a;
+  color: #4a9d6f;
+  border: 2px solid #4a9d6f;
+}
+
+.status-badge.not-logged-in {
+  background: #3a1a1a;
+  color: #9d4a4a;
+  border: 2px solid #9d4a4a;
+}
+
+.confidence-level {
+  color: #999;
+  margin: 10px 0;
+  font-size: 0.95em;
+}
+
+.xsleak-methods {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+.xsleak-methods h4 {
+  color: #e0e0e0;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+.method-result {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border-left: 3px solid #444;
+}
+
+.method-result strong {
+  color: #e0e0e0;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1em;
+}
+
+.method-result p {
+  color: #ccc;
+  margin: 8px 0;
+  font-size: 0.95em;
+}
+
+.method-result ul {
+  margin: 8px 0;
+  padding-left: 25px;
+  color: #ccc;
+}
+
+.method-result li {
+  margin-bottom: 6px;
+  font-size: 0.9em;
+}
+
+.timing-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+.timing-list span {
+  background: #333;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.85em;
+  color: #aaa;
+}
+
+.cache-info {
+  color: #999;
+  font-style: italic;
+  font-size: 0.9em;
+}
